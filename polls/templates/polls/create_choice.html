@@ -1,0 +1,13 @@
+{% extends 'polls/base.html' %}
+{% block title %}Create Choice{% endblock %}
+
+{% block content %}
+<form action="{% url 'polls:create_choice' question.id %}" method="post">
+    {% csrf_token %}
+    <fieldset>
+        <legend>Create choice for: {{question.question_text}}</legend>
+        {{form.as_p}}
+    </fieldset>
+    <input type="submit" value="Create" class="btn-success">
+</form>
+{% endblock %}

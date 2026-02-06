@@ -1,0 +1,13 @@
+{% extends 'polls/base.html' %}
+{% block title %}Delete Choice{% endblock %}
+
+{% block content %}
+<form action="{% url 'polls:delete_choice' question.id choice.id %}" method="post">
+    {% csrf_token %}
+    <fieldset>
+        <legend>Delete Choice</legend>
+        <input type="submit" value="Delete" class="btn-danger">
+        <p><a href="{% url 'polls:edit_choice' question.id %}" class="link-muted">Cancel</a></p>
+    </fieldset>
+</form>
+{% endblock %}

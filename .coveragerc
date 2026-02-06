@@ -1,0 +1,16 @@
+[run]
+# Monitora apenas as pastas dos seus apps (substitua pelo nome das suas pastas)
+source = polls
+
+# Ignora pastas de sistema, migrações e testes
+omit =
+    */migrations/*
+    */tests/*
+    */venv/*
+    manage.py
+    */wsgi.py
+    */asgi.py
+
+[report]
+# Mostra as linhas que faltam no relatório do terminal
+show_missing = True

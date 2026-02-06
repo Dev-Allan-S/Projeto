@@ -1,0 +1,14 @@
+{% extends 'polls/base.html' %}
+{% block title %}Rename Choice{% endblock %}
+
+{% block content %}
+<form action="{% url 'polls:rename_choice' question.id choice.id %}" method="post">
+    {% csrf_token %}
+    <fieldset>
+        <legend>Rename Choice</legend>
+        {{form.as_p}}
+    </fieldset>
+    <input type="submit" value="Rename" class="btn-warning">
+    <p><a href="{% url 'polls:edit_choice' question.id %}" class="link-muted">Cancel</a></p>
+</form>
+{% endblock %}

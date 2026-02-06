@@ -1,0 +1,24 @@
+{% extends 'polls/base.html' %}
+{% block title %}Edit Polls{% endblock %}
+
+{% block content %}
+<fieldset>
+    <legend>Edit polls</legend>
+    <ul>
+        {% for q in question %}
+            <li>
+                <span>{{q.question_text}}</span>
+                <span>
+                    <a href="{% url 'polls:edit_choice' q.id %}">Edit Choices</a> —
+                    <a href="{% url 'polls:rename' q.id %}" class="link-muted">Rename</a> —
+                    <a href="{% url 'polls:delete' q.id %}" class="link-muted">Delete</a>
+                </span>
+            </li>
+        {% empty %}
+            <p>not found any edition available</p>
+        {% endfor %}
+    </ul>
+</fieldset>
+
+<p><a href="{% url 'polls:index' %}">Index</a></p>
+{% endblock %}

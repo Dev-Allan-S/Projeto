@@ -1,0 +1,14 @@
+# Ambiente virtual
+venv/
+.env/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# VS Code (opcional)
+.vscode/
+
+# Sistema
+.DS_Store

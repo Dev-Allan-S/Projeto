@@ -1,0 +1,35 @@
+{% extends 'polls/base.html' %}
+{% block title %}Vote{% endblock %}
+
+{% block content %}
+<form action="{% url 'polls:vote' question.id %}" method="post">
+    {% csrf_token %}
+    <fieldset>
+        <legend>{{question.question_text}}</legend>
+
+        {% if message_error %}
+            <p class="error">{{message_error}}</p>
+        {% endif %}
+
+        {% for choice in question.choice_set.all %}
+            <label class="vote-option" for="choice{{forloop.counter}}">
+                <input type="radio" value="{{choice.id}}" name="choice" id="choice{{forloop.counter}}">
+                {{choice.choice_text}}
+            </label>
+        {% empty %}
+            <p>No choice available, please create one clicking 
+                <a href="{% url 'polls:create_choice' question.id %}">here</a>
+            </p>
+        {% endfor %}
+    </fieldset>
+
+    {% if question.choice_set.all %}
+        <input type="submit" value="Vote" class="btn-success">
+    {% endif %}
+</form>
+
+<div class="footer-links">
+    <p><a href="{% url 'polls:create_choice' question.id %}">Create Choice</a></p>
+    <p><a href="{% url 'polls:index' %}">Index</a></p>
+</div>
+{% endblock %}

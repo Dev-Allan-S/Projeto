@@ -1,0 +1,23 @@
+{% extends 'polls/base.html' %}
+{% block title %}Edit Choices{% endblock %}
+
+{% block content %}
+<fieldset>
+    <legend>Edit choice of: '{{question.question_text}}'</legend>
+    <ul>
+        {% for choice in question.choice_set.all %}
+            <li>
+                <span>{{choice.choice_text}}</span>
+                <span>
+                    <a href="{% url 'polls:rename_choice' question.id choice.id %}">Rename</a> —
+                    <a href="{% url 'polls:delete_choice' question.id choice.id %}">Delete</a>
+                </span>
+            </li>
+        {% empty %}
+            <p>No choice found for edition, please create one</p>
+        {% endfor %}
+    </ul>
+</fieldset>
+
+<p><a href="{% url 'polls:index' %}">Index</a></p>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'polls/base.html' %}
+{% block title %}Polls{% endblock %}
+
+{% block content %}
+<fieldset>
+    <legend>Polls</legend>
+    <ul>
+        {% for q in question %}
+            <li>
+                <a href="{% url 'polls:poll' q.id %}">{{q.question_text}}</a>
+            </li>
+        {% empty %}
+            <p>No polls available, Please Create One</p>
+        {% endfor %}
+    </ul>
+</fieldset>
+
+<a class="btn-primary" href="{% url 'polls:create_poll' %}">Create a New Poll</a>
+
+{% if question %}
+    <a class="btn-warning" href="{% url 'polls:edit_poll' %}">Edit Poll</a>
+{% endif %}
+{% endblock %}
